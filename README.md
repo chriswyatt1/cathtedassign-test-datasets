@@ -27,11 +27,16 @@ Small inputs for the HOMcheck (CATH homology) steps. Built with Foldseek 10.941c
 | `cath_test_foldseekdb.tar.gz` | `foldseekdb/cath_test_db`: a Foldseek database of 44 CATH S95 domains. It has 8 other members from each of the first three queries' superfamilies, plus 20 decoys from unrelated superfamilies. | Search against a CATH database |
 | `CathDomainList.S95.v4.4.0.test` | The 48 rows of `CathDomainList.S95.v4.4.0` for these domains | Mapping hits to CATH superfamilies |
 | `chopped_domains.m8` | Foldseek `easy-search` results for `chopped_domains.tar.gz` against `cath_test_db`, run with the pipeline's settings (columns: query, target, fident, evalue, qlen, tlen, qtmscore, ttmscore, qcov, tcov) | Picking and classifying the best hit per domain |
+| `contrasted_pdbs/*.pdb` | The same four domains as `chopped_domains.tar.gz`, unpacked (1nl0L01, 2wteA02, 4ar9A03, 6egeD01) | 3Di for the ContrasTED module (Foldseek) |
+| `contrasted_test_md5.tsv` | md5-table layout (`all_md5.tsv`): domain file in column 1, sequence in column 4 | ContrasTED FASTA input |
+| `aa3di_s20_seed40_head.pt` | ContrasTED projection head, 4.5 MB (`checkpoints/production` from [dmmiller597/contrasted](https://github.com/dmmiller597/contrasted) at 093a8af; sha256 `d30189163f60744f28e56e495c77d6955c4ff84928e10a4ad2583a3f675e9eb3`, matching its `registry.json`) | ContrasTED head |
+| `contrasted_test_index.pt` | 128-d reference index built from the four domains above with their CATH superfamily labels. It is not the S95 index, and the queries are also in it, so every query matches itself at distance 0 | ContrasTED annotation (pipeline check only) |
 
 Expected outcome: the first three queries are assigned to their own superfamily (type H). 4ar9A03, whose superfamily is not in the database, gets no assignment.
 
 ## Sources and licences
 
 - AlphaFold DB models, taken from the TED test set in [UCLOrengoGroup/domain-annotation-pipeline](https://github.com/UCLOrengoGroup/domain-annotation-pipeline) (`assets/test_ids/30-ted-ids.zip`). AlphaFold DB data is available under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+- ContrasTED head (`aa3di_s20_seed40_head.pt`) from [dmmiller597/contrasted](https://github.com/dmmiller597/contrasted), MIT licence.
 - PDB entries [1UBQ](https://www.rcsb.org/structure/1UBQ) and [4HHB](https://www.rcsb.org/structure/4HHB), downloaded from RCSB PDB. PDB data is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 - CATH v4.4.0 domain structures from the [CATH API](https://www.cathdb.info), and rows of `CathDomainList.S95.v4.4.0`. CATH data is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
